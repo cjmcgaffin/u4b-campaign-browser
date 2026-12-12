@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="ad.size" content="width=728,height=90">
+<title>Uber 728x90</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000000; }
+  * { box-sizing: border-box; }
+  #adWrapper { width: 728px; height: 90px; background: #000000; overflow: hidden; }
+  #clickTag {
+    display: block; position: relative; width: 728px; height: 90px;
+    background: #000000 url('../../ads/SMB/Uber_Taxi_Display_728x90.jpg') no-repeat 0 0 / 728px 90px;
+    text-decoration: none;
+  }
+  .cover { position: absolute; background: #000000; }
+  .line-mask { position: absolute; overflow: hidden; }
+  .line-inner {
+    position: absolute; inset: 0;
+    background-image: url('../../ads/SMB/Uber_Taxi_Display_728x90.jpg'); background-repeat: no-repeat; background-size: 728px 90px;
+    transform: translateY(110%); opacity: 0;
+  }
+  /* group 1 */
+  .g1 .line-inner { animation: lineUp 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.30s; }
+  /* group 2: appears after group 1 and stays locked in place */
+  .g2-enter .g2 .line-inner { animation: lineUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.00s; }
+  @keyframes lineUp {
+    from { transform: translateY(110%); opacity: 0; }
+    to   { transform: translateY(0%);   opacity: 1; }
+  }
+  .cta-button { position: absolute; left: 345px; top: 26px; width: 102px; height: 38px; }
+  .cta-button i { position: absolute; inset: 0; background: url('../../ads/SMB/Uber_Taxi_Display_728x90.jpg') no-repeat -345px -26px / 728px 90px; }
+  #clickTag:hover .cta-button { background: #276EF1; }
+  #clickTag:hover .cta-button i { mix-blend-mode: multiply; }
+</style>
+</head>
+<body>
+
+<div id="adWrapper">
+<a id="clickTag" href="javascript:void(0);" target="_blank">
+  <div class="cover" style="left:20px;top:18px;width:180px;height:25px"></div>
+  <div class="cover" style="left:19px;top:47px;width:295px;height:29px"></div>
+  <div class="headline" id="headline">
+    <span class="line-mask g1" style="left:20px;top:18px;width:180px;height:25px"><span class="line-inner" style="background-position:-20px -18px"></span></span>
+    <span class="line-mask g2" style="left:19px;top:47px;width:295px;height:29px"><span class="line-inner" style="background-position:-19px -47px"></span></span>
+  </div>
+  <div class="cta-button"><i></i></div>
+</a>
+</div>
+
+<script>
+  // clickTag pattern: ad servers overwrite this value on trafficking
+  var clickTag = "https://www.uber.com";
+  document.getElementById('clickTag').addEventListener('click', function (e) {
+    e.preventDefault();
+    window.open(clickTag, '_blank');
+  });
+
+  var headline = document.getElementById('headline');
+
+  // group 1 animates up on load (CSS), finishing at 0.92s.
+  // Group 2 locks in at 1.3s and finishes at 1.9s, the resting frame.
+  setTimeout(function () {
+    headline.classList.add('g2-enter');
+  }, 1300);
+</script>
+
+</body>
+</html>

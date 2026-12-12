@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="ad.size" content="width=300,height=600">
+<title>Uber 300x600</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  #adWrapper {
+    width: 300px;
+    height: 600px;
+    background: #000000;
+    overflow: hidden;
+  }
+
+  * { box-sizing: border-box; }
+
+  #clickTag {
+    display: block;
+    position: relative;
+    width: 300px;
+    height: 600px;
+    background-color: #000000;
+    background-image: url('images/Uber_U4B-NoFees_Display_300x600.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-decoration: none;
+    font-family: 'Uber Move', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .headline {
+    position: absolute;
+    top: 27px;
+    left: 30px;
+    width: 260px;
+    box-sizing: border-box;
+  }
+
+  .group1,
+  .group2 {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .group2 {
+    margin-top: 5px;
+  }
+
+  .line-mask {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    padding-bottom: 0.32em;
+    margin-bottom: -0.32em;
+  }
+
+  .line-inner {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    color: #ffffff;
+    font-family: 'Uber Move', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 32px;
+    line-height: 90%;
+    letter-spacing: 0px;
+    transform: translateY(110%);
+    opacity: 0;
+  }
+
+  /* group 1 — bold */
+  #g1-l1 .line-inner {
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  /* group 2 — regular */
+  #g2-l1 .line-inner {
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  /* group 1 */
+  #g1-l1 .line-inner {
+    animation: lineUp 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.30s;
+  }
+
+  /* group 2 — appears below group 1 and stays locked in place */
+  .g2-enter #g2-l1 .line-inner {
+    animation: lineUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .g2-enter #g2-l1 .line-inner { animation-delay: 0.00s; }
+
+  @keyframes lineUp {
+    from { transform: translateY(110%); opacity: 0; }
+    to   { transform: translateY(0%);   opacity: 1; }
+  }
+
+  .cta-button {
+    position: absolute;
+    left: 30px;
+    top: 493px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 25.2px;
+    width:72.4px;
+    padding: 7.4px 10.8px 5.4px 10.8px;
+    border-radius: 7.2px;
+    border: 0.0px solid rgba(0, 0, 0, 0.08);
+    background: #f3f3f3;
+    color: #000000;
+    font-family: 'Uber Move', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 500;
+    font-size: 10.8px;
+    line-height: 100%;
+    letter-spacing: .3px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    opacity: 1;
+  }
+
+  #clickTag:hover .cta-button,
+  .cta-button:hover {
+    background: #276EF1;
+    border-color: #276EF1;
+    color: #000000;
+  }
+
+  .logo {
+    position: absolute;
+    top: 546px;
+    left: 27.4px;
+    opacity: 1;
+    color: #ffffff;
+    font-family: 'Uber Move', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 28.5px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .logo .logo-uber {
+    font-weight: 500;
+  }
+
+  .logo .logo-fb {
+    font-weight: 500;
+  }
+
+  @keyframes logoIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div id="adWrapper">
+<a id="clickTag" href="javascript:void(0);" target="_blank">
+  <div class="headline" id="headline">
+    <div class="group1">
+      <span class="line-mask" id="g1-l1"><span class="line-inner">No sign-up fees.</span></span>
+    </div>
+    <div class="group2">
+      <span class="line-mask" id="g2-l1"><span class="line-inner">No really.</span></span>
+    </div>
+  </div>
+
+  <div class="cta-button">Learn more</div>
+  <div class="logo">
+    <span class="logo-uber">Uber</span><span class="logo-fb"> for Business</span>
+  </div>
+</a>
+</div>
+
+<script>
+  // clickTag pattern — ad servers overwrite this value on trafficking
+  var clickTag = "https://www.uber.com";
+  document.getElementById('clickTag').addEventListener('click', function (e) {
+    e.preventDefault();
+    window.open(clickTag, '_blank');
+  });
+
+  var headline = document.getElementById('headline');
+
+  // group 1 lines animate up (handled by CSS, starts on load),
+  // finishes ~0.92s. Hold briefly, then group 2 locks in below
+  // and both groups stay on screen as the final, resting frame.
+  setTimeout(function () {
+    headline.classList.add('g2-enter');
+  }, 1300);
+</script>
+
+</body>
+</html>
