@@ -1,0 +1,28 @@
+name: Unpack uploaded zip
+
+on:
+  push:
+    branches: [main]
+    paths: ['u4b-campaign-browser.zip']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip into the repo root
+        run: |
+          if [ ! -f u4b-campaign-browser.zip ]; then echo 'No zip found'; exit 0; fi
+          unzip -o -q u4b-campaign-browser.zip -d .
+          git rm -q --cached u4b-campaign-browser.zip
+          rm u4b-campaign-browser.zip
+          touch .nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Unpack campaign browser files'
+          git push
